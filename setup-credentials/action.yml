@@ -24,9 +24,11 @@ runs:
       uses: chainguard-actions/actions-setup-node@432c4f30623acd4c5b64414ed4e44175fc77b242 # v6.4.0
       with:
         node-version: '24'
+
     - name: Fetch credentials
       shell: bash
       run: node "$GITHUB_ACTION_PATH/../dist/credentials.js"
+
     - name: Verify credentials were obtained
       shell: bash
       run: |
@@ -35,4 +37,6 @@ runs:
           exit 1
         fi
         # Export the repo root so callers can reach dist/ bundles via $CAGENT_ACTION_ROOT
-        echo "CAGENT_ACTION_ROOT=$(cd "$GITHUB_ACTION_PATH/.." && pwd)" >> "$GITHUB_ENV"
+        root="$(cd "$GITHUB_ACTION_PATH/.." && pwd)" || true
+        safe_root="$(printf '%s' "$root" | tr -d '\n\r')"
+        echo "CAGENT_ACTION_ROOT=$safe_root" >> "$GITHUB_ENV"

@@ -4,8 +4,13 @@
   "version": "v1.5.4",
   "commit_sha": "3f5dc9969f307d3c76acb7e9ccaefdd96bd62f4b",
   "url": "https://github.com/docker/cagent-action",
-  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
   "test_agent_version": "2",
-  "harden_agent_version": "2"
+  "harden_agent_version": "2",
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/docker/cagent-action/v1.5.4/sha256-b16e9e16d4d21e234342c205918c944e5fe86d146ed309765c6dde6967d40581.tar.gz",
+    "sha256": "b16e9e16d4d21e234342c205918c944e5fe86d146ed309765c6dde6967d40581",
+    "size_bytes": 1683021
+  }
 }
